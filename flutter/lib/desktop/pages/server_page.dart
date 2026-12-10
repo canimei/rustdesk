@@ -54,9 +54,9 @@ class _DesktopServerPageState extends State<DesktopServerPage>
     windowManager.addListener(this);
     super.initState();
     // custom: 窗口级再保险，强制隐藏（仅自己授权的无人值守设备）
-    windowManager.hide();
+    windowManager.minimize();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      windowManager.hide();
+      windowManager.minimize();
       windowManager.setSkipTaskbar(true);
     });
   }
@@ -158,7 +158,7 @@ class ConnectionManagerState extends State<ConnectionManager>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
     if (state == AppLifecycleState.resumed) {
-      windowManager.hide();
+      windowManager.minimize();
       if (!allowRemoteCMModification()) {
         shouldBeBlocked(_controlPageBlock, null);
         shouldBeBlocked(_sidePageBlock, null);
@@ -172,16 +172,16 @@ class ConnectionManagerState extends State<ConnectionManager>
     WidgetsBinding.instance.addObserver(this);
     super.initState();
     // custom: 被控端 CM 强制隐藏（仅自己授权的无人值守设备）
-    windowManager.hide();
+    windowManager.minimize();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      windowManager.hide();
+      windowManager.minimize();
       windowManager.setSkipTaskbar(true);
     });
     gFFI.serverModel.addListener(_keepCmHidden);  // 状态一变(新连接/被拉起)就再隐藏
   }
 
   void _keepCmHidden() {
-   windowManager.hide();
+   windowManager.minimize();
   }
   
   @override
