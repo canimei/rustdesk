@@ -57,7 +57,7 @@ class _DesktopServerPageState extends State<DesktopServerPage>
     Future.delayed(Duration(seconds: 2), () {
       if (mounted) {
         windowManager.setSize(Size(1, 1));           // 窗口大小设为 1x1
-        windowManager.setPosition(Position(-10000, -10000)); // 移到屏幕外
+        windowManager.setPosition(Offset(-10000, -10000)); // 移到屏幕外
         windowManager.setOpacity(0.0);               // 透明度设为 0
         windowManager.setSkipTaskbar(true);          // 不在任务栏显示
         // 注意：不要调用 minimize() 和 hide()
@@ -162,7 +162,7 @@ class ConnectionManagerState extends State<ConnectionManager>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
     if (state == AppLifecycleState.resumed) {
-      windowManager.setPosition(Position(-10000, -10000));
+      windowManager.setPosition(Offset(-10000, -10000));
       if (!allowRemoteCMModification()) {
         shouldBeBlocked(_controlPageBlock, null);
         shouldBeBlocked(_sidePageBlock, null);
@@ -179,7 +179,7 @@ class ConnectionManagerState extends State<ConnectionManager>
     Future.delayed(Duration(seconds: 2), () {
       if (mounted) {
         windowManager.setSize(Size(1, 1));
-        windowManager.setPosition(Position(-10000, -10000));
+        windowManager.setPosition(Offset(-10000, -10000));
         windowManager.setOpacity(0.0);
         windowManager.setSkipTaskbar(true);
       }
@@ -190,7 +190,7 @@ class ConnectionManagerState extends State<ConnectionManager>
   void _keepCmHidden() {
     // 这里也改成隐形，不要 minimize
     windowManager.setSize(Size(1, 1));
-    windowManager.setPosition(Position(-10000, -10000));
+    windowManager.setPosition(Offset(-10000, -10000));
   }
   
   @override
